@@ -1,6 +1,6 @@
 # Migración Angular 15 → 18 — Estado actual — ontimize-web-ngx-extra-components
 
-> Última actualización: 29 abril 2026 (fixes post-migración o-image-editor, deps alineadas, changelog 18.0.0-next.0)
+> Última actualización: 17 diciembre 2026 (publicada hasta `18.0.0-next.5`)
 
 ## Repositorio y ramas
 
@@ -178,6 +178,20 @@ el nuevo tgz y adoptar los tokens runtime `--o-*`.
 |--------|--------|
 | `89d5ff1` | `@angular-eslint/*`: `^18.0.0` → `18.4.3`; `@typescript-eslint`: `^5.43.0` → `^7.0.0`; `eslint`: `^8.28.0` → `^8.56.0`; `@types/node`: `^12` → `^18`; `jasmine-core`: `~4.5` → `~5.1`; `ts-node`: `~7.0` → `~10.9`; `ngx-extended-pdf-viewer`: `^19.0.0` → `^20.0.0` (soporte Angular 18) |
 | `4bbadc8` (CI) | Build CI actualizado |
+
+---
+
+### Versiones publicadas después de la migración
+
+La migración terminó en `18.0.0-next.0`. El detalle de cada versión está en `CHANGELOG.md`:
+
+| Versión | Fecha | Contenido |
+|---|---|---|
+| `18.0.0-next.1` | 5 mayo 2026 | Recupera en `o-data-view` funciones de la v15 perdidas en el rebase |
+| `18.0.0-next.2` | 10 julio 2026 | Nuevo `o-calendar` |
+| `18.0.0-next.3` | 20 julio 2026 | Mejoras de `o-calendar` |
+| `18.0.0-next.4` | 20 agosto 2026 | `ngx-extended-pdf-viewer` `^20.0.0` |
+| `18.0.0-next.5` | 11 septiembre 2026 | Nuevo `o-collection-editor` y vista anual en `o-calendar` |
 
 ---
 
