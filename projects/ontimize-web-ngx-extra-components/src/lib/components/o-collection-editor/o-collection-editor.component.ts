@@ -266,12 +266,12 @@ export class OCollectionEditorComponent<G = any, I = any>
 
   /* -------------------- OUTPUTS -------------------- */
 
-  @Output() onGroupAdded = new EventEmitter<OCollectionGroupEvent<G>>();
-  @Output() onGroupRemoved = new EventEmitter<OCollectionGroupEvent<G>>();
-  @Output() onItemAdded = new EventEmitter<OCollectionItemEvent<G, I>>();
-  @Output() onItemRemoved = new EventEmitter<OCollectionItemEvent<G, I>>();
-  @Output() onGroupMoved = new EventEmitter<OCollectionGroupMovedEvent<G>>();
-  @Output() onItemMoved = new EventEmitter<OCollectionItemMovedEvent<G, I>>();
+  @Output() onGroupAdded = new EventEmitter<OCollectionGroupEvent<G>>(); // NOSONAR: Ontimize outputs use the "on" prefix (onClick, onDataLoaded...)
+  @Output() onGroupRemoved = new EventEmitter<OCollectionGroupEvent<G>>(); // NOSONAR: Ontimize outputs use the "on" prefix (onClick, onDataLoaded...)
+  @Output() onItemAdded = new EventEmitter<OCollectionItemEvent<G, I>>(); // NOSONAR: Ontimize outputs use the "on" prefix (onClick, onDataLoaded...)
+  @Output() onItemRemoved = new EventEmitter<OCollectionItemEvent<G, I>>(); // NOSONAR: Ontimize outputs use the "on" prefix (onClick, onDataLoaded...)
+  @Output() onGroupMoved = new EventEmitter<OCollectionGroupMovedEvent<G>>(); // NOSONAR: Ontimize outputs use the "on" prefix (onClick, onDataLoaded...)
+  @Output() onItemMoved = new EventEmitter<OCollectionItemMovedEvent<G, I>>(); // NOSONAR: Ontimize outputs use the "on" prefix (onClick, onDataLoaded...)
 
   /* -------------------- PROJECTED TEMPLATES -------------------- */
 
@@ -632,7 +632,7 @@ export class OCollectionEditorComponent<G = any, I = any>
     const real = this.realKey(value, keysArray);
     if (Util.isDefined(real)) {
       // Real identity took over: drop the synthetic one so it cannot come back.
-      if (value && value[O_COLLECTION_KEY]) {
+      if (value?.[O_COLLECTION_KEY]) {
         delete value[O_COLLECTION_KEY];
       }
       return real as OCollectionKey;

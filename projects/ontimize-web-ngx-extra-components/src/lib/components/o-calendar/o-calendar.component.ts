@@ -245,7 +245,7 @@ export class OCalendarComponent
     // The month view does not list weekStartsOn among its ngOnChanges refresh
     // triggers (the week view does), so poke the refresh subject to re-render.
     // Deferred to a microtask so the new value reaches the view binding first.
-    Promise.resolve().then(() => this.refresh$.next());
+    void Promise.resolve().then(() => this.refresh$.next());
     // The visible range shifts with the week padding, so re-query too.
     this.refreshQueryForView();
   }
@@ -280,7 +280,7 @@ export class OCalendarComponent
     this.dateFormatter.columnSubHeaderFormat = value;
     // Header labels are computed by the formatter, not by an ngOnChanges-tracked
     // input, so poke the refresh subject once the view bindings are up to date.
-    Promise.resolve().then(() => this.refresh$.next());
+    void Promise.resolve().then(() => this.refresh$.next());
   }
 
   /**
@@ -332,7 +332,7 @@ export class OCalendarComponent
     this._showTooltip = parsed;
     this.titleFormatter.tooltipsEnabled = parsed;
     // Week/day tooltips are computed by a pure pipe; re-render so it re-evaluates.
-    Promise.resolve().then(() => this.refresh$.next());
+    void Promise.resolve().then(() => this.refresh$.next());
   }
   get showTooltip(): boolean {
     return this._showTooltip;
@@ -374,10 +374,10 @@ export class OCalendarComponent
 
   /* -------------------- OUTPUTS -------------------- */
 
-  @Output() onEventClick = new EventEmitter<OCalendarEventClick>();
-  @Output() onDayClick = new EventEmitter<OCalendarDayClick>();
-  @Output() onViewChange = new EventEmitter<OCalendarView>();
-  @Output() onViewDateChange = new EventEmitter<Date>();
+  @Output() onEventClick = new EventEmitter<OCalendarEventClick>(); // NOSONAR: Ontimize outputs use the "on" prefix (onClick, onDataLoaded...)
+  @Output() onDayClick = new EventEmitter<OCalendarDayClick>(); // NOSONAR: Ontimize outputs use the "on" prefix (onClick, onDataLoaded...)
+  @Output() onViewChange = new EventEmitter<OCalendarView>(); // NOSONAR: Ontimize outputs use the "on" prefix (onClick, onDataLoaded...)
+  @Output() onViewDateChange = new EventEmitter<Date>(); // NOSONAR: Ontimize outputs use the "on" prefix (onClick, onDataLoaded...)
 
   /* -------------------- INTERNAL STATE -------------------- */
 
@@ -517,7 +517,7 @@ export class OCalendarComponent
         // on the next change detection run (triggered by this event handler
         // running inside the zone); angular-calendar's own internal views
         // (weekday headers, hour labels) only re-format on this refresh$ tick.
-        Promise.resolve().then(() => this.refresh$.next());
+        void Promise.resolve().then(() => this.refresh$.next());
       });
     }
   }
