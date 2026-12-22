@@ -1,7 +1,7 @@
 
 <h1 align="center">
   <div style="display:inline-block;vertical-align: middle;">
-    <a name="logo" href="https://ontimizeweb.github.io/docs/v15/extra-components/">
+    <a name="logo" href="https://ontimizeweb.github.io/docs/v18/extra-components/">
       Ontimize Web Extra Components
     </a>
   </div>
@@ -19,7 +19,7 @@ The module Ontimize Web Extra Components is a set of advanced and non common com
 
 ### 📖 Documentation
 
-Check out our [documentation site](https://ontimizeweb.github.io/docs/v15/extra-components/) to know more details.
+Check out our [documentation site](https://ontimizeweb.github.io/docs/v18/extra-components/) to know more details.
 
 ## 💡 Ideas
 
@@ -28,7 +28,7 @@ We would love any feedback you have or to know when you encounter issues, by fil
 
 ## :gear: Development
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.2.9.
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.
 
 ### Installation
 
