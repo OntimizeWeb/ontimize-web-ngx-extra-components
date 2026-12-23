@@ -1,3 +1,38 @@
+## 18.0.0 (2026-12-23)
+> [!NOTE]
+> First stable release for **Angular 18**. This entry summarizes the changes since version `15.0.0`; the detail of each pre-release is kept below, from `18.0.0-next.0` to `18.0.0-next.5`.
+
+> [!IMPORTANT]
+> This version requires `ontimize-web-ngx` `18.0.0` or higher and contains breaking changes. Read the migration guide of the framework before updating from version 15:
+> 👉 [MIGRATION_GUIDE.md](https://github.com/OntimizeWeb/ontimize-web-ngx/blob/18.x.x/MIGRATION_GUIDE.md)
+
+### Features
+* **Angular 18**: Migration to Angular 18.2, Angular Material 18.2 and TypeScript 5.5 ([#31](https://github.com/OntimizeWeb/ontimize-web-ngx-extra-components/pull/31), [#32](https://github.com/OntimizeWeb/ontimize-web-ngx-extra-components/pull/32), [#33](https://github.com/OntimizeWeb/ontimize-web-ngx-extra-components/pull/33))
+* **standalone**: All the components are now standalone. `OExtraComponentsModule` is still the entry point of the library: it exports every component and registers the translations service (`TranslateExtraComponentsService`).
+* **o-calendar**: New component that shows data rows as events in month, week, day and year views, backed by `angular-calendar`.
+  * Data from `static-data` or `service`/`entity`, mapped to events with the `*-column` inputs or a `map-function`. The queries only ask for the events of the visible date range.
+  * Toolbar with navigation, a date picker to jump to any date and a view switch (`views`).
+  * Agenda mode without the hour grid (`show-hours="no"`), `show-weekends`, `week-starts-on` and a "+N more" popover in the month view.
+  * `oCalendarEvent` and `oCalendarTooltip` templates to customize the events and their tooltips.
+  * `onEventClick`, `onDayClick`, `onViewChange` and `onViewDateChange` outputs.
+  * The layout styles of `angular-calendar` are included in the component, so the application does not need to add its CSS.
+* **o-collection-editor**: New component to edit two-level collections (groups, each with its own items). It works inside `o-form`, with a `[formGroup]` or with `[(ngModel)]`, and supports adding, removing and reordering groups and items (drag & drop or keyboard), structural validation (`min-groups`, `min-items-per-group`) and `action-styles`.
+* **theming**: The components use the Material 3 tokens of `ontimize-web-ngx` 18.
+* **layout**: The templates no longer use `@angular/flex-layout`. They use the `o-flex-*` CSS classes of `ontimize-web-ngx`.
+
+### Bug Fixes
+* Fixes for applications already using `18.0.0-next.0`:
+  * **o-data-view**: The features of version 15 that were missing are back: the `queryData`, `reloadData`, `reloadPaginatedDataFromStart` and `clearData` methods, filtering with `o-filter-builder` and `showHeaderTooltip` in the table configuration.
+
+### Breaking Changes
+* **dependencies**:
+  * Angular 18.2, Node.js 20 or higher and `ontimize-web-ngx` 18.0.0 or higher are required.
+  * `@angular/cdk`, `@angular/forms`, `@angular/material` and `moment` are peer dependencies. `moment` is required by `o-calendar`.
+  * `ngx-extended-pdf-viewer` has been updated from 18.0.0-beta.0 to 20, `ngx-image-cropper` from 7 to 8 and `ngx-skeleton-loader` from 7 to 8. If your application uses them directly, update them to the same versions.
+* **o-calendar**: For applications already using `18.0.0-next.2`, the `max-events-per-cell` input has been renamed to `max-events-per-month-cell`.
+
+---
+
 ## 18.0.0-next.5 (2026-09-11)
 
 ### Features
@@ -6,10 +41,14 @@
 * **o-collection-editor**: add new component for editing two-level collections (groups, each with its own items), generic over `<G, I>` — it owns only the structural chrome (numbering, add/remove, drag handles, empty state, validation) and projects the consumer's own controls for the actual fields; works inside `<o-form>` (via `attr`), a native `[formGroup]` (via `formControlName`) or standalone (via `[(ngModel)]`)
   * `group-items-column` input names the property that holds a group's items
   * `remove-group-handler` / `remove-item-handler` for deferred (async) removal, with busy rows and rollback on failure
-  * drag & drop reordering (`@angular/cdk/drag-drop`), with an accessible keyboard move up/down alternative
+  * drag & drop reordering (`@angular/cdk/drag-drop`), with an accessible keyboard move up/down alternative; each one can be turned off separately with `groups-draggable` / `items-draggable` and `groups-sortable` / `items-sortable`
+  * `groups-addable`, `items-addable`, `groups-removable` and `items-removable` inputs to disable adding or removing completely
   * structural validation (`min-groups`, `min-items-per-group`) as errors on the component's own `FormControl`, plus `validateStructure()` for `o-form`'s summary dialog
   * `action-styles` support for every built-in button, same system as `o-form` / `o-table` / `o-grid` / `o-list` / `o-tree`
   * `data-testid` forwarded to every button and to each group/item row, for E2E testing
+
+### Miscellaneous
+* **deps**: add `@angular/cdk` and `@angular/forms` (`^18.2.0`) as peer dependencies, required by `o-collection-editor`
 
 ## 18.0.0-next.4 (2026-08-20)
 
@@ -78,7 +117,20 @@
 
 ### Miscellaneous
 * **deps**: bundle `angular-calendar` as a library dependency (not a peer dependency), added to `allowedNonPeerDependencies` in `ng-package.json`
+* **deps**: add `moment` (`^2.30.1`) as a peer dependency, required by `o-calendar`
 * **o-calendar**: font sizes now follow the app's Material typography scale (`--mat-sys-label-small/medium/large-size`, `--mat-sys-title-medium-size`) instead of hard-coded `rem` values, so they stay consistent with the configured density/typography instead of a fixed size
+
+## 18.0.0-next.1 (2026-05-05)
+
+### Bug Fixes
+* **o-data-view**: restore features of version 15 that were missing in `18.0.0-next.0` ([76bb421](https://github.com/OntimizeWeb/ontimize-web-ngx-extra-components/commit/76bb421))
+  * `queryData`, `reloadData`, `reloadPaginatedDataFromStart` and `clearData` methods, which act on the active view
+  * filtering both views with `o-filter-builder`
+  * `showHeaderTooltip` in the table configuration
+* **o-data-view**: the view toggle keeps the default button size instead of forcing its own ([4cfcfdd](https://github.com/OntimizeWeb/ontimize-web-ngx-extra-components/commit/4cfcfdd))
+
+### Miscellaneous
+* **deps**: add `@angular/core`, `@angular/common` and `@angular/material` (`^18.2.0`) as peer dependencies
 
 ## 18.0.0-next.0 (2026-04-29)
 
@@ -97,3 +149,8 @@
 ### Miscellaneous
 * **deps**: align devDependencies with framework — `@angular-eslint` 18.4.3, `@typescript-eslint` ^7, `eslint` ^8.56, `jasmine-core` ~5.1, `ts-node` ~10.9, `@types/node` ^18
 * **deps**: bump `ngx-extended-pdf-viewer` to `^20.0.0` for Angular 18 support
+
+## 15.0.0 (2026-03-16)
+### Features
+* **o-data-view**: new component that combines `o-table` and `o-grid` in a single switchable view, supporting toggle button, toolbar toggle and floatable toggle modes, and forwarding common service and layout inputs to both inner components ([ebd80c2](https://github.com/OntimizeWeb/ontimize-web-ngx-extra-components/commit/ebd80c264d4417483d6fa16b0cd724923dfab5d2)) ([09d4538](https://github.com/OntimizeWeb/ontimize-web-ngx-extra-components/commit/09d45389a7eea326e71ff383a36f6606835e324f)) ([4e43854](https://github.com/OntimizeWeb/ontimize-web-ngx-extra-components/commit/4e43854a87d9a1e6761275856ced21ecd435c68f)) ([5efae79](https://github.com/OntimizeWeb/ontimize-web-ngx-extra-components/commit/5efae7929df74ec371d0cf0780ca96ab8f599cba)) ([30e550d](https://github.com/OntimizeWeb/ontimize-web-ngx-extra-components/commit/30e550d2d85c83276f65eeae835a6b6319d0dc65)) ([9e6881a](https://github.com/OntimizeWeb/ontimize-web-ngx-extra-components/commit/9e6881a)) ([f7edaad](https://github.com/OntimizeWeb/ontimize-web-ngx-extra-components/commit/f7edaad)) Closes [#5](https://github.com/OntimizeWeb/ontimize-web-ngx-extra-components/pull/5) [#7](https://github.com/OntimizeWeb/ontimize-web-ngx-extra-components/pull/7) [#12](https://github.com/OntimizeWeb/ontimize-web-ngx-extra-components/pull/12) [#13](https://github.com/OntimizeWeb/ontimize-web-ngx-extra-components/pull/13) [#17](https://github.com/OntimizeWeb/ontimize-web-ngx-extra-components/pull/17) [#19](https://github.com/OntimizeWeb/ontimize-web-ngx-extra-components/pull/19) [#21](https://github.com/OntimizeWeb/ontimize-web-ngx-extra-components/pull/21)
+* **o-image-editor**: new component that allows the user to crop, resize and save images, with configurable width, height, action button position and save option ([e9ac531](https://github.com/OntimizeWeb/ontimize-web-ngx-extra-components/commit/e9ac53196664f3cc1513bb1b06e917570f10fa34)) Closes [#3](https://github.com/OntimizeWeb/ontimize-web-ngx-extra-components/pull/3)
