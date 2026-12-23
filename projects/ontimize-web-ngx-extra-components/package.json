@@ -25,7 +25,7 @@
     "@angular/forms": "^18.2.0",
     "@angular/core": "^18.2.0",
     "@angular/material": "^18.2.0",
-    "ontimize-web-ngx": "^18.0.0-next.0",
+    "ontimize-web-ngx": "^18.0.0",
     "moment": "^2.30.1"
   },
   "dependencies": {
